@@ -690,3 +690,13 @@ Original game by Muhammed Wali. No assets/code/music/maps/names copied from any 
 
 ---
 *End of bible v1 — 653 items. v1 implements the core subset; rest is phased roadmap.*
+
+---
+
+## v2 Changelog (2026-12-28) — implemented from this bible
+Sound: adaptive music layers, weapon variety, spatial enemy audio, engine RPM, footsteps, thunder, per-channel volume, vibration.
+Themes/weather/moods: 6 themes, 4 weather states, 3 time moods.
+Customization: outfit/pants/hair, car paint/underglow/wheels/spoiler/headlights, weapon skins, crosshairs, HUD scale/opacity, name/tag, 3 profile slots.
+Gameplay: 4 weapons, shop/upgrades, garage, 5 enemy types + strafe AI, combo, Revenge slow-mo, daily objective, achievements, boss bar, hit markers, damage numbers, kill feed, photo mode.
+Controls: multi-touch audit, hold-to-fire, aim assist toggle, sprint hold/toggle, dead zone, aim curves, gamepad, live Control Test screen.
+Optimization/loading: object pools, shared geo/materials, instanced lights, collision grid, FPS-adaptive quality, splash progress, embedded logo, service-worker cache.
