@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dark Night Revenge</title>
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div><div id="damageFlash"></div>
+<div id="hud" class="hidden">
+  <div id="topLeft">
+    <div class="barWrap"><span>HP</span><div class="bar"><div id="hpBar"></div></div><b id="hpNum">100</b></div>
+    <div class="barWrap"><span>ARM</span><div class="bar armor"><div id="armorBar"></div></div><b id="armorNum">50</b></div>
+    <div id="stats">💵 $<span id="money">0</span> · ⭐ Lv <span id="level">1</span> (<span id="xp">0</span> XP) · 🌊 Wave <span id="wave">1</span></div>
+  </div>
+  <div id="missionBox"><div id="missionTitle">MISSION</div><div id="missionText">—</div><div id="missionDist"></div></div>
+  <canvas id="minimap" width="150" height="150"></canvas>
+  <div id="ammoBox"><div id="weaponName">NIGHT PISTOL</div><div id="ammo">12 / ∞</div><div id="modeLabel">ON FOOT · F = car</div></div>
+  <div id="crosshair">+</div>
+  <div id="toast"></div>
+  <button id="pauseBtn" class="roundBtn">II</button>
+  <div id="touchUI">
+    <div id="joyBase"><div id="joyKnob"></div></div>
+    <div id="touchBtns">
+      <button data-act="fire" class="tBtn big">🔥</button>
+      <button data-act="enter" class="tBtn">🚗</button>
+      <button data-act="reload" class="tBtn">↻</button>
+      <button data-act="sprint" class="tBtn">⚡</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="panel">
+    <img src="assets/logo.webp" alt="Dark Night Revenge logo" style="width:min(300px,72vw);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.65)">
+    <h1 style="font-size:34px;margin-top:10px">DARK NIGHT <span>REVENGE</span></h1>
+    <p class="tag">They took everything under a black sky.<br>Tonight, the city pays it back.</p>
+    <button id="startBtn" class="mainBtn">▶ START REVENGE</button>
+    <button id="continueBtn" class="mainBtn alt">CONTINUE SAVED</button>
+    <div class="settings">
+      <label>Quality <select id="qualitySel"><option value="low">Low (Android 9 phones)</option><option value="med" selected>Medium</option><option value="high">High</option></select></label>
+      <label>Camera sensitivity <input id="sensRange" type="range" min="30" max="200" value="100"></label>
+      <label>Touch layout <select id="handSel"><option value="right">Right-handed</option><option value="left">Left-handed</option></select></label>
+      <label>Button size <input id="btnSizeRange" type="range" min="70" max="140" value="100"></label>
+      <label>Button opacity <input id="btnOpacityRange" type="range" min="30" max="100" value="85"></label>
+      <label><input id="soundChk" type="checkbox" checked> Sound</label>
+      <label><input id="rainChk" type="checkbox" checked> Rain</label>
+    </div>
+    <p class="controlsHelp">WASD move/drive · Mouse drag / ←→ camera · Click or Space shoot · R reload · F enter/exit car · Shift sprint/boost · P pause<br>Touch: left joystick, drag right side to look, buttons to fire/drive.</p>
+    <p class="tiny">Original game by Muhammed Wali · v1 web build · Android 9+ APK phase next</p>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden"><div class="panel small">
+  <h2>PAUSED</h2>
+  <button id="resumeBtn" class="mainBtn">RESUME</button>
+  <button id="restartBtn" class="mainBtn alt">RESTART NIGHT</button>
+  <button id="quitBtn" class="mainBtn alt">MAIN MENU</button>
+</div></div>
+
+<div id="gameover" class="screen hidden"><div class="panel small">
+  <h2 id="goTitle">THE NIGHT WINS… THIS TIME</h2>
+  <p id="goStats"></p>
+  <button id="retryBtn" class="mainBtn">TRY AGAIN</button>
+  <button id="goMenuBtn" class="mainBtn alt">MAIN MENU</button>
+</div></div>
+
+<script type="module" src="js/game.js"></script>
+</body></html>

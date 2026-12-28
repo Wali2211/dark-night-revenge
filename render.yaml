@@ -1,0 +1,11 @@
+# Render STATIC SITE (does not consume free instance hours like a web service)
+services:
+  - type: web
+    name: dark-night-revenge
+    runtime: static
+    buildCommand: echo "static game - no build"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600
